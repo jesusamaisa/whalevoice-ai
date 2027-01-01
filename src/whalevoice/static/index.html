@@ -171,7 +171,7 @@ function draw() {
     return mark;
   }));
   if (marks && !marks.length) $("marks").textContent = "no whale marked here";
-  const step = [1, 2, 5, 10, 30, 60, 120].find(x => result.seconds / x <= $("track").clientWidth / 75) ?? 300;
+  const step = [1, 2, 5, 10, 15, 30, 60, 120].find(x => result.seconds / x <= $("track").clientWidth / 75) ?? 300;
   $("ticks").replaceChildren(...Array.from({length: Math.floor(result.seconds / step) + 1}, (_, i) => {
     const span = create("span", clock(i * step));
     span.style.left = `${i * step / result.seconds * 100}%`;
