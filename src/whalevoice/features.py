@@ -9,8 +9,8 @@ from functools import lru_cache
 import numpy as np
 from scipy.fft import dct, rfft
 
+from whalevoice.audio import SAMPLE_RATE
 from whalevoice.catalogue import CLIP_SECONDS
-from whalevoice.download import SAMPLE_RATE
 
 WINDOW = 1024  # 64 ms, a compromise between the pitch and the timing of killer whale calls
 HOP = 256  # 16 ms

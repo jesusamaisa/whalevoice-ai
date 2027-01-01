@@ -10,8 +10,8 @@ import soundfile
 import torch
 
 from whalevoice import config
+from whalevoice.audio import SAMPLE_RATE
 from whalevoice.dataset import Dataset
-from whalevoice.download import SAMPLE_RATE
 
 CHECKPOINT = "MIT/ast-finetuned-audioset-10-10-0.4593"
 

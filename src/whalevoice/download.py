@@ -15,18 +15,16 @@ import urllib.request
 from collections import defaultdict
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
-from math import gcd
 from pathlib import Path
 
 import numpy as np
 import soundfile
-from scipy.signal import butter, resample_poly, sosfiltfilt
 
+from whalevoice.audio import SAMPLE_RATE, to_mono_16k
 from whalevoice.catalogue import CLIP_SECONDS, Clip
 
 BUCKET = "noaa-passive-bioacoustic"
 FOLDER = "dclde/2027/dclde_2027_killer_whales/"
-SAMPLE_RATE = 16_000
 MARGIN = 0.2  # seconds around a clip, so that filters have settled at its edges
 
 
@@ -94,15 +92,6 @@ def wrap_samples(header: bytes, data_start: int, samples: bytes) -> bytes:
     struct.pack_into("<I", head, 4, data_start - 8 + len(samples))
     struct.pack_into("<I", head, data_start - 4, len(samples))
     return bytes(head) + samples
-
-
-def to_mono_16k(samples: np.ndarray, rate: int) -> np.ndarray:
-    """First channel at 16 kHz, without the rumble below 50 Hz."""
-    mono = samples if samples.ndim == 1 else samples[:, 0]
-    divisor = gcd(rate, SAMPLE_RATE)
-    mono = resample_poly(mono - mono.mean(), SAMPLE_RATE // divisor, rate // divisor)
-    high_pass = butter(4, 50, "highpass", fs=SAMPLE_RATE, output="sos")
-    return sosfiltfilt(high_pass, mono).astype(np.float32)
 
 
 def cut(samples: np.ndarray, rate: int, offset: float) -> np.ndarray:
