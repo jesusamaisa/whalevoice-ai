@@ -23,6 +23,42 @@ The project covers the whole way: choosing seven thousand short clips out of 1.5
 models with neural networks, testing on places that were kept apart from the start, and a web service with a demo page
 and monitoring.
 
+## The recordings
+
+[DCLDE 2027 killer whale data set](https://doi.org/10.1038/s41597-025-05281-5): recordings of nine organisations and projects
+with more than 200,000 annotations, in a public bucket of NOAA. The recordings take more than 1.5 TB, so this project
+reads only what it needs. WAV files are addressed by byte range, and the whole clip set is 567 MB on disk.
+
+[`configs/clips.csv`](configs/clips.csv) lists the 7,224 clips of three seconds from 1,806 recordings between 2011 and 2023.
+
+| Site | No whale | Humpback | Southern | Northern | Transient | Offshore | Days |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Barkley Canyon | 150 | 220 | – | – | – | – | 37 |
+| Boundary Pass | 39 | – | 35 | – | 5 | – | 9 |
+| Cape Elizabeth | 79 | 10 | 19 | – | 189 | – | 34 |
+| North British Columbia | 299 | 220 | – | 449 | 220 | 419 | 89 |
+| Orcasound | 170 | – | 146 | – | – | – | 13 |
+| Quinault Canyon | 25 | – | – | – | 32 | 120 | 12 |
+| Roberts Bank | 64 | 5 | 109 | – | 40 | – | 31 |
+| Strait of Georgia | 150 | 110 | 110 | – | 108 | – | 15 |
+| Swanson Channel | 139 | 110 | 109 | – | 21 | – | 11 |
+| West Vancouver Island | 299 | 219 | 23 | 448 | 219 | 177 | 142 |
+| **Carmanah Point** (test) | 268 | 73 | 219 | 171 | 82 | – | 10 |
+| **Haro Strait** (test) | 196 | – | 220 | – | 5 | – | 35 |
+| **Lime Kiln** (test) | 87 | 40 | 137 | – | – | – | 10 |
+| **Southern Alaska** (test) | 56 | – | – | – | 220 | 144 | 42 |
+| All clips | 2021 | 1007 | 1127 | 1068 | 1141 | 860 | |
+| of these test | 607 | 113 | 576 | 171 | 307 | 144 | |
+
+- **Four sites are only for the final test.** They were fixed before any model was trained. Together they hold all
+  six classes.
+- **Few clips per recording and day**, so that one chatty pod does not decide the result.
+- **"No whale" is not silence.** Half of these clips are sounds that experts marked as ships, sonar or unknown machines; the
+  rest lies at least five seconds away from every annotation.
+- **Clips with two species or an uncertain annotation were left out.** Real recordings contain them.
+
+![Three random clips of every class](reports/figures/examples.png)
+
 ## Licences
 
 Code: [MIT](LICENSE). The [example recordings](src/whalevoice/static/samples/SOURCES.md) are adapted from the DCLDE 2027
