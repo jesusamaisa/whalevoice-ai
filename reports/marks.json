@@ -1,0 +1,286 @@
+{
+  "alaska": {
+    "2020-11": {
+      "clips": 32,
+      "shift": 1.5,
+      "fit": 0.2879,
+      "fit_unmoved": 0.2416
+    },
+    "2022-05": {
+      "clips": 84,
+      "shift": 0.0,
+      "fit": 0.854,
+      "fit_unmoved": 0.854
+    },
+    "2023-04": {
+      "clips": 60,
+      "shift": -0.1,
+      "fit": 0.9151,
+      "fit_unmoved": 0.9031
+    }
+  },
+  "barkley_canyon": {
+    "2014-01": {
+      "clips": 35,
+      "shift": 0.05,
+      "fit": 0.2986,
+      "fit_unmoved": 0.2914
+    },
+    "2014-07": {
+      "clips": 33,
+      "shift": 0.7,
+      "fit": 0.2204,
+      "fit_unmoved": 0.1129
+    },
+    "2014-12": {
+      "clips": 48,
+      "shift": -0.1,
+      "fit": 0.2377,
+      "fit_unmoved": 0.232
+    }
+  },
+  "cape_elizabeth": {
+    "2011-06": {
+      "clips": 74,
+      "shift": 0.1,
+      "fit": 0.6246,
+      "fit_unmoved": 0.6097
+    },
+    "2011-12": {
+      "clips": 35,
+      "shift": -0.15,
+      "fit": 0.6706,
+      "fit_unmoved": 0.6534
+    }
+  },
+  "carmanah_point": {
+    "2022-03": {
+      "clips": 300,
+      "shift": -1.05,
+      "fit": 1.3034,
+      "fit_unmoved": -0.0723
+    },
+    "2022-06": {
+      "clips": 245,
+      "shift": 0.0,
+      "fit": 0.9171,
+      "fit_unmoved": 0.9171
+    }
+  },
+  "haro_strait": {
+    "2017-07": {
+      "clips": 35,
+      "shift": 0.0,
+      "fit": 1.1153,
+      "fit_unmoved": 1.1153
+    },
+    "2017-09": {
+      "clips": 155,
+      "shift": 0.05,
+      "fit": 1.0532,
+      "fit_unmoved": 1.0471
+    }
+  },
+  "lime_kiln": {
+    "2016-11": {
+      "clips": 40,
+      "shift": 0.1,
+      "fit": 0.8089,
+      "fit_unmoved": 0.7963
+    },
+    "2019-07": {
+      "clips": 65,
+      "shift": -0.05,
+      "fit": 0.5535,
+      "fit_unmoved": 0.5278
+    },
+    "2019-08": {
+      "clips": 72,
+      "shift": 0.1,
+      "fit": 0.6471,
+      "fit_unmoved": 0.6258
+    }
+  },
+  "north_bc": {
+    "2013-10": {
+      "clips": 208,
+      "shift": 0.0,
+      "fit": 1.0668,
+      "fit_unmoved": 1.0668
+    },
+    "2013-11": {
+      "clips": 529,
+      "shift": 0.0,
+      "fit": 1.136,
+      "fit_unmoved": 1.136
+    },
+    "2013-12": {
+      "clips": 441,
+      "shift": 0.0,
+      "fit": 1.2223,
+      "fit_unmoved": 1.2223
+    },
+    "2014-01": {
+      "clips": 122,
+      "shift": -0.05,
+      "fit": 1.2041,
+      "fit_unmoved": 1.202
+    }
+  },
+  "orcasound": {
+    "2017-09": {
+      "clips": 47,
+      "shift": -0.15,
+      "fit": 0.3513,
+      "fit_unmoved": 0.3321
+    },
+    "2019-07": {
+      "clips": 50,
+      "shift": -0.3,
+      "fit": 0.4811,
+      "fit_unmoved": 0.4569
+    },
+    "2020-09": {
+      "clips": 49,
+      "shift": 0.2,
+      "fit": 0.4099,
+      "fit_unmoved": 0.2972
+    }
+  },
+  "quinault_canyon": {
+    "2011-02": {
+      "clips": 30,
+      "shift": -0.45,
+      "fit": 0.578,
+      "fit_unmoved": 0.542
+    },
+    "2011-03": {
+      "clips": 50,
+      "shift": -0.1,
+      "fit": 0.6215,
+      "fit_unmoved": 0.6055
+    },
+    "2011-07": {
+      "clips": 40,
+      "shift": 0.1,
+      "fit": 0.6031,
+      "fit_unmoved": 0.5837
+    }
+  },
+  "roberts_bank": {
+    "2016-08": {
+      "clips": 35,
+      "shift": -0.05,
+      "fit": 0.7513,
+      "fit_unmoved": 0.7434
+    }
+  },
+  "strait_of_georgia": {
+    "2021-09": {
+      "clips": 183,
+      "shift": 0.0,
+      "fit": 1.0255,
+      "fit_unmoved": 1.0255
+    },
+    "2021-11": {
+      "clips": 120,
+      "shift": 0.0,
+      "fit": 1.2407,
+      "fit_unmoved": 1.2407
+    }
+  },
+  "swanson_channel": {
+    "2021-11": {
+      "clips": 173,
+      "shift": 0.0,
+      "fit": 1.0175,
+      "fit_unmoved": 1.0175
+    },
+    "2022-01": {
+      "clips": 38,
+      "shift": 0.05,
+      "fit": 0.8631,
+      "fit_unmoved": 0.8089
+    }
+  },
+  "west_vancouver_island": {
+    "2011-05": {
+      "clips": 34,
+      "shift": 0.0,
+      "fit": 1.2304,
+      "fit_unmoved": 1.2304
+    },
+    "2011-06": {
+      "clips": 46,
+      "shift": 0.0,
+      "fit": 1.4167,
+      "fit_unmoved": 1.4167
+    },
+    "2011-07": {
+      "clips": 149,
+      "shift": 0.0,
+      "fit": 1.2005,
+      "fit_unmoved": 1.2005
+    },
+    "2011-08": {
+      "clips": 38,
+      "shift": -0.05,
+      "fit": 1.1699,
+      "fit_unmoved": 1.1666
+    },
+    "2011-09": {
+      "clips": 36,
+      "shift": 0.0,
+      "fit": 1.9334,
+      "fit_unmoved": 1.9334
+    },
+    "2011-10": {
+      "clips": 39,
+      "shift": 0.0,
+      "fit": 1.054,
+      "fit_unmoved": 1.054
+    },
+    "2011-11": {
+      "clips": 70,
+      "shift": -0.05,
+      "fit": 1.4409,
+      "fit_unmoved": 1.4201
+    },
+    "2011-12": {
+      "clips": 142,
+      "shift": -0.05,
+      "fit": 1.4451,
+      "fit_unmoved": 1.3956
+    },
+    "2012-01": {
+      "clips": 107,
+      "shift": 0.0,
+      "fit": 1.5216,
+      "fit_unmoved": 1.5216
+    },
+    "2012-02": {
+      "clips": 104,
+      "shift": 0.0,
+      "fit": 1.3817,
+      "fit_unmoved": 1.3817
+    },
+    "2012-03": {
+      "clips": 175,
+      "shift": 0.0,
+      "fit": 1.5306,
+      "fit_unmoved": 1.5306
+    },
+    "2012-04": {
+      "clips": 79,
+      "shift": 0.0,
+      "fit": 1.545,
+      "fit_unmoved": 1.545
+    },
+    "2012-05": {
+      "clips": 67,
+      "shift": 0.0,
+      "fit": 1.187,
+      "fit_unmoved": 1.187
+    }
+  }
+}
