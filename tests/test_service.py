@@ -44,14 +44,14 @@ def client(model_path):
         yield client
 
 
-def recording(seconds=20.0, rate=48_000, tones=(), kind="WAV"):
+def recording(seconds=20.0, rate=48_000, tones=(), kind="WAV", volume=1.0, subtype=None):
     """Noise with tones given as (start, end, Hz)."""
     time = np.arange(round(seconds * rate)) / rate
     sound = np.random.default_rng(0).normal(0, 0.01, len(time))
     for start, end, hertz in tones:
         sound += 0.3 * np.sin(2 * np.pi * hertz * time) * ((time >= start) & (time < end))
     file = io.BytesIO()
-    soundfile.write(file, sound, rate, format=kind)
+    soundfile.write(file, volume * sound, rate, subtype, format=kind)
     return file.getvalue()
 
 
@@ -88,6 +88,15 @@ def test_short_recordings(client, seconds):
     body = post(client, recording(seconds=seconds, tones=[(0, seconds, 440)])).json()
     assert body["seconds"] == pytest.approx(seconds, abs=0.01)
     assert body["segments"][-1]["end"] == pytest.approx(seconds, abs=0.01)
+
+
+def test_the_volume_of_a_recording_does_not_matter(client):
+    loud, quiet = (
+        post(client, recording(seconds=9, tones=[(4, 5, 700)], volume=v, subtype="FLOAT")).json()
+        for v in (1.0, 1e-5)
+    )
+    assert loud["segments"] == quiet["segments"]
+    assert "silent" in post(client, recording(seconds=4, volume=0)).json()["detail"]
 
 
 @pytest.mark.parametrize("kind", ["WAV", "FLAC", "OGG", "MP3"])
