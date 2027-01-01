@@ -201,6 +201,8 @@ def test_report() -> None:
             "encounters": len(set(test.encounters[here])),
             **_mean_scores(test.labels[here], [p[here] for p in served]),
         }
+    quiet = test.labels == config.CLASSES.index("noise")
+    nothing_marked = np.array([c.background for c in test.clips])
     save(
         "test",
         {
@@ -209,6 +211,13 @@ def test_report() -> None:
             "recipe": asdict(SERVED),
             "models": compare(test, predictions, "efficientnet"),
             "sites": sites,
+            "noise_called_whale": {
+                kind: float(np.mean([(p[chosen].argmax(axis=1) != 0).mean() for p in served]))
+                for kind, chosen in {
+                    "marked_as_other_sound": quiet & ~nothing_marked,
+                    "nothing_marked": quiet & nothing_marked,
+                }.items()
+            },
             "confusion": sum(confusion(test.labels, p.argmax(axis=1)) for p in served),
         },
     )
