@@ -130,6 +130,32 @@ not predict the class.
 **No best epoch.** All networks train for 15 epochs and the last one is used. Every choice was made on the ten
 development sites.
 
+## Experiments
+
+All choices were made on the ten development sites: five sites predicted by a model trained on the other five, then
+the other way round. Networks are averaged over three runs. The differences come from the same resampled encounters
+(site and day), 393 in total.
+
+| Model | Balanced accuracy | Whale or not (AUC) | Species | Killer whale group | Difference (95% interval) |
+|---|---:|---:|---:|---:|---:|
+| **EfficientNet-B0** | **0.556** | **0.938** | **0.77** | **0.52** | |
+| without noise mixing | 0.533 | 0.927 | 0.77 | 0.49 | −0.03 to −0.01 |
+| without ImageNet weights | 0.519 | 0.914 | 0.74 | 0.49 | −0.06 to −0.01 |
+| without background removal | 0.504 | 0.906 | 0.76 | 0.46 | −0.08 to −0.03 |
+| Small CNN, 0.4 million parameters | 0.474 | 0.903 | 0.61 | 0.45 | −0.11 to −0.04 |
+| AudioSet transformer + logistic regression | 0.473 | 0.897 | 0.71 | 0.45 | −0.12 to −0.06 |
+| Logistic regression on MFCC statistics | 0.391 | 0.753 | 0.51 | 0.42 | −0.19 to −0.13 |
+| Random forest on MFCC statistics | 0.341 | 0.756 | 0.51 | 0.34 | −0.24 to −0.19 |
+| Support vector machine on MFCC statistics | 0.329 | 0.732 | 0.52 | 0.35 | −0.25 to −0.20 |
+
+*Species* tells no whale, humpback and killer whale apart (guessing 0.33); *group* is measured on killer whale clips only (guessing
+0.25).
+
+- **Removing the background matters most.** Without it, the classic models lose another 0.07 to 0.10.
+- **Weights learned from photos help with sound.** A spectrogram is not a photo, but edges and textures are useful in both.
+- **A large model for everyday sounds gets far without any training of a network.** It is as good as the small CNN that
+  was trained on whales, and clearly behind EfficientNet.
+
 ## Running it
 
 With Docker:
