@@ -18,14 +18,21 @@ CHECKPOINT = "MIT/ast-finetuned-audioset-10-10-0.4593"
 
 def embeddings(data: Dataset) -> np.ndarray:
     """768 numbers per clip, computed once and cached."""
-    names = np.array([c.id for c in data.clips])
+    names = [c.id for c in data.clips]
     cache = config.CACHE / "audioset.npz"
+    known: dict[str, np.ndarray] = {}
     if cache.exists():
         with np.load(cache) as stored:
             known = dict(zip(stored["names"].tolist(), stored["vectors"], strict=True))
-        if set(names.tolist()) <= known.keys():
-            return np.stack([known[name] for name in names.tolist()])
+    missing = [name for name in names if name not in known]
+    if missing:
+        known |= dict(zip(missing, _embed(missing), strict=True))
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        np.savez(cache, names=list(known), vectors=np.stack(list(known.values())))
+    return np.stack([known[name] for name in names])
 
+
+def _embed(names: list[str]) -> np.ndarray:
     from transformers import ASTFeatureExtractor, ASTModel
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -42,7 +49,4 @@ def embeddings(data: Dataset) -> np.ndarray:
         batch = extractor(sounds, sampling_rate=SAMPLE_RATE, return_tensors="pt").to(device)
         with torch.no_grad(), torch.autocast(device, enabled=device == "cuda"):
             vectors.append(model(**batch).pooler_output.float().cpu().numpy())
-    result = np.concatenate(vectors)
-    cache.parent.mkdir(parents=True, exist_ok=True)
-    np.savez(cache, names=names, vectors=result)
-    return result
+    return np.concatenate(vectors)
