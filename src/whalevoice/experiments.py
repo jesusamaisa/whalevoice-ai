@@ -10,6 +10,7 @@ import numpy as np
 from whalevoice import classic, config
 from whalevoice.dataset import Dataset, load_dataset, split_test
 from whalevoice.evaluate import bootstrap, confusion, interval, scores
+from whalevoice.marks import marks_by_source, marks_report, seconds_inside
 from whalevoice.network import Recipe
 from whalevoice.split import KINDS, halves
 
@@ -151,6 +152,11 @@ def save(name: str, report: dict) -> None:
     (config.REPORTS / f"{name}.json").write_text(text, encoding="utf-8", newline="\n")
 
 
+def alignment_report() -> None:
+    """Check the published marks against the sounds."""
+    save("marks", marks_report(load_dataset()))
+
+
 def validation_report() -> None:
     """Compare all models on development hydrophones they were not trained on."""
     data, _ = split_test(load_dataset())
@@ -203,6 +209,8 @@ def test_report() -> None:
         }
     quiet = test.labels == config.CLASSES.index("noise")
     nothing_marked = np.array([c.background for c in test.clips])
+    published = marks_by_source()
+    complete = quiet | np.array([seconds_inside(c, published[c.source]) >= 0.2 for c in test.clips])
     save(
         "test",
         {
@@ -211,6 +219,10 @@ def test_report() -> None:
             "recipe": asdict(SERVED),
             "models": compare(test, predictions, "efficientnet"),
             "sites": sites,
+            "without_clips_that_miss_their_call": {
+                "left_out": int((~complete).sum()),
+                **_mean_scores(test.labels[complete], [p[complete] for p in served]),
+            },
             "noise_called_whale": {
                 kind: float(np.mean([(p[chosen].argmax(axis=1) != 0).mean() for p in served]))
                 for kind, chosen in {
