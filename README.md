@@ -156,6 +156,31 @@ the other way round. Networks are averaged over three runs. The differences come
 - **A large model for everyday sounds gets far without any training of a network.** It is as good as the small CNN that
   was trained on whales, and clearly behind EfficientNet.
 
+## Where it fails
+
+![Confusion matrix on the test clips](reports/figures/confusion.png)
+
+- **Groups are mixed up with each other more often than with silence.** 19% of the transient clips are called northern residents, 18% of
+  the offshore clips southern residents.
+- **False alarms are twice as frequent in unmarked sound.** Clips that experts marked as a ship, a sonar or a machine are called a whale
+  in 12% of the cases, clips from stretches without any mark in 23%. Some of those may hold faint calls that nobody marked; this was
+  not checked.
+- **Some published marks are late.** At Carmanah Point, the marks of March 2022 lie 1.05 seconds after the calls; in June 2022 they fit.
+  The demo page made this visible, and `whalevoice marks` now measures it for every site and month. In 72 test clips the call is
+  therefore missing or cut off almost completely. The test set was not changed after the fact; without those clips the
+  score would be 0.71 instead of 0.69. No other month shows such a clear shift.
+- **The four places differ.**
+
+| Test site | Clips | Days | Six classes | Whale or not (AUC) | Classes present |
+|---|---:|---:|---:|---:|---:|
+| Lime Kiln | 264 | 10 | 0.80 | 0.96 | 3 |
+| Carmanah Point | 813 | 10 | 0.77 | 0.92 | 5 |
+| Southern Alaska | 420 | 42 | 0.66 | 0.97 | 3 |
+| Haro Strait | 421 | 35 | 0.58 | 0.96 | 3 |
+
+Haro Strait has only five transient clips, and they count as much as the 220 southern resident clips, so its score is
+uncertain. The scores of two places with different classes cannot be compared directly.
+
 ## Running it
 
 With Docker:
