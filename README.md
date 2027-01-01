@@ -59,6 +59,30 @@ reads only what it needs. WAV files are addressed by byte range, and the whole c
 
 ![Three random clips of every class](reports/figures/examples.png)
 
+## How it works
+
+```mermaid
+flowchart LR
+    A[Recording<br/>any rate] --> B[16 kHz, mono<br/>high-pass 50 Hz]
+    B --> C[Mel spectrogram<br/>96 bands]
+    C --> D[Remove the steady<br/>background per band]
+    D --> E[EfficientNet-B0<br/>3 s window, 1 s step]
+    E --> F[Calibrated<br/>probabilities]
+    F --> G{Clear enough?}
+    G -->|yes| H[Group or species]
+    G -->|group unclear| I[Killer whale]
+    G -->|no| J[Unsure]
+```
+
+**Background removal.** Every hydrophone hums in its own way. A model can use the hum to guess the site, and the site to
+guess the whale. Subtracting the median of each frequency band takes the hum away and leaves the calls.
+
+**Noise mixing.** During training, the background of another site is added to the clip, so the hum that remains does
+not predict the class.
+
+**No best epoch.** All networks train for 15 epochs and the last one is used. Every choice was made on the ten
+development sites.
+
 ## Licences
 
 Code: [MIT](LICENSE). The [example recordings](src/whalevoice/static/samples/SOURCES.md) are adapted from the DCLDE 2027
