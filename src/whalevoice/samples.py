@@ -15,6 +15,7 @@ from whalevoice import config
 from whalevoice.audio import SAMPLE_RATE
 from whalevoice.catalogue import SITES, Annotation, read_annotations
 from whalevoice.download import cut, list_recordings, piece_reader
+from whalevoice.marks import delay
 
 SECONDS = 40.0
 MARGIN = 0.25  # read a little more, so that the filters do not start inside the passage
@@ -77,6 +78,8 @@ def make_samples() -> None:
         samples, rate = piece_reader(f"{folder}/{name}")(begin, start + SECONDS + MARGIN)
         sound = cut(samples, rate, start - begin, SECONDS)
         soundfile.write(TARGET / f"{label}.flac", sound, SAMPLE_RATE, subtype="PCM_16")
+        late = start + delay(f"{folder}/{name}")
+        calls = [(r.begin - late, r.end - late) for r in files[name] if r.label == label != "noise"]
         described.append(
             {
                 "file": f"{label}.flac",
@@ -87,9 +90,9 @@ def make_samples() -> None:
                 "source": f"{folder}/{name}",
                 "start": start,
                 "annotations": sorted(
-                    [round(max(r.begin - start, 0), 2), round(min(r.end - start, SECONDS), 2)]
-                    for r in files[name]
-                    if r.label == label != "noise" and r.begin < start + SECONDS and r.end > start
+                    [round(max(begin, 0), 2), round(min(end, SECONDS), 2)]
+                    for begin, end in calls
+                    if begin < SECONDS and end > 0
                 ),
             }
         )

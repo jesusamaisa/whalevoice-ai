@@ -7,7 +7,9 @@ whale data set and shared under [CC BY-SA 4.0](https://creativecommons.org/licen
 > Classification.* Scientific Data, 2025. <https://doi.org/10.1038/s41597-025-05281-5>
 
 Changes: 40 seconds cut out, first channel only, converted to 16 kHz and 16 bits, sound below 50 Hz removed, scaled to
-a common peak. `samples.json` holds the times of the calls marked by the experts who published the data.
+a common peak. `samples.json` holds the times of the calls marked by the experts who published the data. In
+`northern_resident.flac` they were moved forward by 1.05 seconds, because the published marks of this hydrophone lie
+after the calls in March 2022 (see `src/whalevoice/marks.py`).
 
 | File | Content | Site | Day (UTC) | Recorded by | Source |
 |---|---|---|---|---|---|
