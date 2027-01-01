@@ -181,6 +181,64 @@ the other way round. Networks are averaged over three runs. The differences come
 Haro Strait has only five transient clips, and they count as much as the 220 southern resident clips, so its score is
 uncertain. The scores of two places with different classes cannot be compared directly.
 
+## The service
+
+![The demo page with a recording, the answer per second and the calls marked by experts](docs/screenshot.jpg)
+
+The page shows the spectrogram of a recording, the answer for every second and, for the six examples, the calls that experts
+marked. All examples come from test sites, so the model has heard none of them. They were picked by their annotations, not by the
+answers: the humpback example is not recognised and stays in.
+
+```bash
+curl -F file=@src/whalevoice/static/samples/northern_resident.flac http://127.0.0.1:8000/api/v1/classify
+```
+
+```json
+{
+  "seconds": 40.0,
+  "segments": [
+    {"start": 0.0, "end": 8.78, "label": "northern_resident", "name": "Killer whale, northern resident", "probability": 0.771},
+    {"start": 8.78, "end": 9.76, "label": "killer_whale", "name": "Killer whale, group unclear", "probability": 0.783},
+    {"start": 9.76, "end": 13.66, "label": "unsure", "name": "Unsure", "probability": 0.553}
+  ]
+}
+```
+
+The answer is shortened here. It also holds the six probabilities for every second.
+
+**"Unsure" is an answer.** The network's probabilities were too confident, so they are softened with one number (temperature 1.7) that was
+fitted on the development sites. An answer needs at least 70%. If no group reaches that but the killer whale groups do
+together, the answer is "killer whale, group unclear". On the test clips:
+
+| | |
+|---|---:|
+| Clips that get a definite answer | 68% |
+| Right, if there is an answer | 89% |
+| Killer whale clips for which a group is named | 33% |
+| Right, if a group is named | 82% |
+| Clips without a whale that are called a whale | 10% |
+| Whale clips that get the answer "no whale" | 0.4% |
+
+| Endpoint | |
+|---|---|
+| `POST /api/v1/classify` | WAV, FLAC, OGG or MP3, up to 50 MB and ten minutes. `?picture=true` adds the spectrogram |
+| `GET /api/v1/model` | Classes, threshold and training sites, read from the model file |
+| `GET /api/v1/health`, `GET /metrics` | For Docker and Prometheus |
+
+**How a long recording is read.** A window of three seconds moves on by one second. Every second gets the average of the windows
+around it, and neighbouring seconds with the same answer become one segment.
+
+**Uploads are not trusted.** Size and length are limited, the file name is ignored, and anything that is not sound or
+contains only silence is refused with a clear message.
+
+**Speed.** The service runs on the processor with ONNX Runtime and a model file of 16 MB. One minute of sound takes
+0.49 seconds with one thread, 0.31 with four and 0.28 with eight (Intel Core i5-13500H), so four are the default.
+
+**Monitoring.** Nobody labels sound in production, so accuracy cannot be watched. The service reports the share of
+"unsure" answers and the balance between low and high frequencies; a jump in either points to a broken hydrophone or a
+place the model does not know. `docker compose --profile monitoring up` adds Prometheus with two alerts and a Grafana
+dashboard.
+
 ## Running it
 
 With Docker:
