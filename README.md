@@ -83,6 +83,30 @@ not predict the class.
 **No best epoch.** All networks train for 15 epochs and the last one is used. Every choice was made on the ten
 development sites.
 
+## Running it
+
+With Docker:
+
+```bash
+docker compose up --build        # http://127.0.0.1:8000
+```
+
+With [uv](https://docs.astral.sh/uv/), without installing PyTorch:
+
+```bash
+uv sync --no-default-groups
+uv run --no-default-groups uvicorn --factory whalevoice.api:create_app
+```
+
+The trained model is part of the repository, so nothing has to be downloaded. Settings are environment variables:
+
+| Variable | Default | |
+|---|---|---|
+| `WHALEVOICE_THREADS` | `4` | Processor threads for the model |
+| `WHALEVOICE_MAX_UPLOAD_MB` | `50` | Largest file |
+| `WHALEVOICE_MAX_SECONDS` | `600` | Longest recording |
+| `WHALEVOICE_MODEL_PATH` | `models/classifier.onnx` | Another exported model |
+
 ## Licences
 
 Code: [MIT](LICENSE). The [example recordings](src/whalevoice/static/samples/SOURCES.md) are adapted from the DCLDE 2027
