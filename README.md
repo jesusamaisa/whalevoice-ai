@@ -278,6 +278,43 @@ uv run whalevoice figures
 uv run pytest
 ```
 
+## Project layout
+
+```text
+configs/clips.csv           the chosen clips: class, site, day, recording, start
+models/classifier.onnx      the network of the service with its settings inside
+reports/                    all measurements as JSON, and the figures
+monitoring/                 Prometheus rules, Grafana dashboard
+src/whalevoice/
+  catalogue.py download.py  choose clips from the annotations, fetch only their bytes
+  audio.py features.py      decoding, mel spectrogram, background removal
+  marks.py                  do the published marks lie on the sounds?
+  dataset.py split.py       clips in memory, test sites apart, three ways of splitting
+  classic.py audioset.py    logistic regression, SVM, random forest; pretrained transformer
+  network.py                small CNN and EfficientNet, noise mixing, training
+  evaluate.py               scores by class, species and group, intervals over encounters
+  experiments.py            all comparisons
+  serving.py export.py      calibration, threshold, ONNX file, check of that file
+  classifier.py api.py      recordings of any length, HTTP service
+  monitoring.py static/     metrics, demo page, example recordings
+  samples.py figures.py cli.py
+tests/
+```
+
+## Design decisions
+
+- **The test sites were fixed first.** They are listed in the code, and every experiment separates them before anything is
+  trained.
+- **Training and service share one feature file** that needs only NumPy and SciPy. The service cannot compute its input
+  differently, and the image does without PyTorch. Tests compare the spectrogram with librosa.
+- **The model file knows its settings.** Classes, temperature, threshold and background removal are stored inside the ONNX
+  file, so code and model cannot drift apart.
+- **Three answers instead of one score.** People on a ship need "killer whale, group unclear" more than a wrong name.
+- **Intervals over encounters.** Clips of one day at one site show the same animals and the same weather. Treating
+  them as independent would make every interval far too narrow.
+- **EfficientNet instead of a large transformer.** Used as it is, the transformer that learned from two million YouTube clips scored lower
+  (see [Experiments](#experiments)), and it is about twenty times larger. Training it on whales was not tried.
+
 ## Licences
 
 Code: [MIT](LICENSE). The [example recordings](src/whalevoice/static/samples/SOURCES.md) are adapted from the DCLDE 2027
