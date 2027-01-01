@@ -81,7 +81,7 @@ def normalise(decibels: torch.Tensor, remove_background: bool) -> torch.Tensor:
 
 
 def mix(decibels: torch.Tensor, noise: torch.Tensor, generator: torch.Generator) -> torch.Tensor:
-    """Add recordings without a whale, 0 to 20 dB quieter or louder than the clip's own noise."""
+    """Add recordings without a whale, from 15 dB below to 5 dB above the clip's own noise."""
     shape = (len(decibels), 1, 1)
     own = decibels.flatten(1).quantile(0.5, dim=1).view(shape)
     other = noise.flatten(1).quantile(0.5, dim=1).view(shape)
