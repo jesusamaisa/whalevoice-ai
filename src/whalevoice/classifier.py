@@ -1,6 +1,7 @@
 """Find whale calls in a recording of any length with the exported model."""
 
 import json
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -34,6 +35,24 @@ class Scan:
     decibels: np.ndarray  # mel spectrogram, (bands, frames)
 
 
+def decide(probabilities: np.ndarray, classes: Sequence[str], sure: float) -> tuple[str, float]:
+    """The most precise answer that is still likely enough.
+
+    The group of a killer whale is only named if it is clear; otherwise the answer is just
+    "killer whale". If not even the species is clear, the answer is "unsure".
+    """
+    groups = dict(zip(classes, probabilities, strict=True))
+    species = {name: groups.pop(name) for name in ("noise", "humpback")}
+    species[KILLER] = sum(groups.values())  # what is left are the killer whales
+    best = max(species, key=species.get)
+    if species[best] < sure:
+        return UNSURE, float(species[best])
+    group = max(groups, key=groups.get)
+    if best == KILLER and groups[group] >= sure:
+        return group, float(groups[group])
+    return best, float(species[best])
+
+
 class Classifier:
     """The exported network with its calibration, run by ONNX Runtime."""
 
@@ -57,22 +76,8 @@ class Classifier:
         return shares / shares.sum(axis=1, keepdims=True)
 
     def decide(self, probabilities: np.ndarray) -> tuple[str, float]:
-        """The most precise answer that is still likely enough.
-
-        The group of a killer whale is only named if it is clear; otherwise the answer is just
-        "killer whale". If not even the species is clear, the answer is "unsure".
-        """
-        by_class = dict(zip(self.classes, probabilities, strict=True))
-        species = {name: by_class.pop(name) for name in ("noise", "humpback")}
-        groups = by_class  # what is left are the killer whales
-        species[KILLER] = sum(groups.values())
-        best = max(species, key=species.get)
-        if species[best] < self.about["sure"]:
-            return UNSURE, float(species[best])
-        group = max(groups, key=groups.get)
-        if best == KILLER and groups[group] >= self.about["sure"]:
-            return group, float(groups[group])
-        return best, float(species[best])
+        """:func:`decide` with the threshold stored in the model file."""
+        return decide(probabilities, self.classes, self.about["sure"])
 
     def __call__(self, sound: np.ndarray) -> Scan:
         """Classify every second of a 16 kHz recording."""
