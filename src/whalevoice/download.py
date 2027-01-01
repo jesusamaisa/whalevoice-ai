@@ -94,11 +94,11 @@ def wrap_samples(header: bytes, data_start: int, samples: bytes) -> bytes:
     return bytes(head) + samples
 
 
-def cut(samples: np.ndarray, rate: int, offset: float) -> np.ndarray:
+def cut(samples: np.ndarray, rate: int, offset: float, seconds: float = CLIP_SECONDS) -> np.ndarray:
     """The clip that begins ``offset`` seconds into ``samples``, scaled to a common peak."""
     sound = to_mono_16k(samples, rate)
     first = round(offset * SAMPLE_RATE)
-    length = round(CLIP_SECONDS * SAMPLE_RATE)
+    length = round(seconds * SAMPLE_RATE)
     clip = sound[first : first + length]
     if len(clip) < length or not np.any(clip):
         raise ValueError("the recording ends before the clip does, or it is silent")
