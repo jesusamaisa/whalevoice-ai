@@ -9,6 +9,12 @@ Four groups of killer whales share the coast between California and Alaska. They
 and each has its own calls. Knowing which group is near matters: the southern residents are endangered, and ships can
 slow down for them. Hydrophones listen day and night, people cannot.
 
+**Contents:** [What it does](#what-it-does) · [Results](#results) ·
+[Does it work somewhere else?](#does-it-work-somewhere-else) · [The recordings](#the-recordings) ·
+[How it works](#how-it-works) · [Experiments](#experiments) · [Where it fails](#where-it-fails) ·
+[The service](#the-service) · [Running it](#running-it) · [Reproducing the results](#reproducing-the-results) ·
+[Project layout](#project-layout) · [Design decisions](#design-decisions) · [Limits](#limits) · [Licences](#licences)
+
 ## What it does
 
 Give it a recording from a hydrophone, an underwater microphone. It returns, second by second, one of these answers:
@@ -314,6 +320,19 @@ tests/
   them as independent would make every interval far too narrow.
 - **EfficientNet instead of a large transformer.** Used as it is, the transformer that learned from two million YouTube clips scored lower
   (see [Experiments](#experiments)), and it is about twenty times larger. Training it on whales was not tried.
+
+## Limits
+
+- **One region.** All recordings come from the coast between Washington and Alaska. Other oceans, other whales and other
+  killer whale groups are unknown to the model; it would still give one of its answers.
+- **The share of whales is not natural.** 72% of the clips contain a whale, in the sea it is far less. The
+  false alarm rate above matters more there than the accuracy.
+- **The groups are not evenly spread.** All northern resident test clips come from one hydrophone in one month, all offshore test clips from
+  Alaska. Their scores say less than their number of clips suggests.
+- **Three seconds at a time.** The model does not use that whales call in series, or that a whole pod belongs to one
+  group. Combining the answers of a recording would be the next step.
+- **Annotations are not perfect**, see the late marks above, and nobody checked the false alarms by ear.
+- **Not for decisions about ships or whales.** This is a study project without a test in operation.
 
 ## Licences
 
