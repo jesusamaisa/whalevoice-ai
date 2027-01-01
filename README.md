@@ -263,6 +263,21 @@ The trained model is part of the repository, so nothing has to be downloaded. Se
 | `WHALEVOICE_MAX_SECONDS` | `600` | Longest recording |
 | `WHALEVOICE_MODEL_PATH` | `models/classifier.onnx` | Another exported model |
 
+## Reproducing the results
+
+Needs a graphics card with 6 GB and about 4 GB of transfer.
+
+```bash
+uv sync
+uv run whalevoice download   # the clips of the list
+uv run whalevoice marks      # do the published marks lie on the sounds?
+uv run whalevoice validate   # comparisons on the development sites
+uv run whalevoice test       # once, at the very end
+uv run whalevoice export     # calibrate, write and check models/classifier.onnx
+uv run whalevoice figures
+uv run pytest
+```
+
 ## Licences
 
 Code: [MIT](LICENSE). The [example recordings](src/whalevoice/static/samples/SOURCES.md) are adapted from the DCLDE 2027
