@@ -48,6 +48,28 @@ Three things stand out:
    0.54. Leaving out the pretrained weights or the noise mixing costs less.
 3. **Finding whales is much easier than naming their group.** The service therefore may answer "killer whale, group unclear".
 
+## Does it work somewhere else?
+
+The quick way to test such a model is to cut recordings into clips and divide the clips at random. Neighbouring clips then end up in
+training and test: the same pod, on the same day, behind the same ship, through the same microphone. To see what that hides, the same
+5,306 development clips and the same training were judged in three ways. Each time, one half is predicted by a model
+trained on the other half.
+
+![Balanced accuracy for three ways of splitting](reports/figures/splits.png)
+
+| The two halves share | EfficientNet-B0 | Support vector machine |
+|---|---:|---:|
+| days, recordings and hydrophones (random clips) | 0.76 | 0.49 |
+| days and hydrophones (separate recordings) | 0.71 | 0.46 |
+| **nothing (separate hydrophones)** | **0.56** | **0.33** |
+
+The score is balanced accuracy, the mean of the six shares of recognised clips; guessing gives 0.17. **A quarter of the
+apparent quality disappears at a new place.** The easier question, "is there a whale at all?", survives the move much better: the
+area under the ROC curve only falls from 0.96 to 0.94.
+
+The final score of 0.69 also comes from unheard hydrophones. It is higher than 0.56 because that model learned from ten
+sites instead of five, and probably also because some places are easier than others.
+
 ## The recordings
 
 [DCLDE 2027 killer whale data set](https://doi.org/10.1038/s41597-025-05281-5): recordings of nine organisations and projects
