@@ -1,1 +1,229 @@
-<!doctype html><title>WhaleVoice</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhaleVoice</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M3 16h4l3-9 5 18 5-14 3 5h6' fill='none' stroke='%23257de0' stroke-width='3' stroke-linejoin='round'/></svg>">
+<style>
+:root{
+  --page:#f9f9f9;--surface:#fff;--ink:#191919;--muted:#666;--line:#e0e0e0;--accent:#1b64be;--accent-ink:#fff;--bad:#b3261e;
+  --noise:#d4d4d4;--unsure:#a8a8a8;--killer_whale:#6a4ce2;
+  --humpback:#f47230;--southern_resident:#257de0;--northern_resident:#00b894;--transient:#f2a600;--offshore:#ee7fac;
+  color-scheme:light dark;
+}
+@media(prefers-color-scheme:dark){:root{
+  --page:#0b0b0b;--surface:#191919;--ink:#efefef;--muted:#9c9c9c;--line:#303030;--accent:#6aabf1;--accent-ink:#0b0b0b;--bad:#ff9a90;
+  --noise:#474747;--unsure:#767676;--killer_whale:#9887ef;
+  --humpback:#e76624;--southern_resident:#338ced;--northern_resident:#00a888;--transient:#d28e05;--offshore:#e24d8b;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+header{padding-block:26px 8px}
+h1{font-size:1.5rem;line-height:1.2;margin:0 0 6px}
+header p{margin:0;max-width:62ch;color:var(--muted)}
+.source{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:18px 0}
+button,.file{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 14px;min-height:42px;cursor:pointer;display:inline-flex;align-items:center}
+.file{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+:is(button,a,canvas,audio,summary):focus-visible,.file:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.source span{color:var(--muted);font-size:.92rem;margin-inline:6px}
+body.over .wrap{outline:2px dashed var(--accent);outline-offset:-8px}
+#message{min-height:1.6em;margin:0 0 6px;color:var(--muted)}#message.error{color:var(--bad)}
+#result[hidden]{display:none}
+.chart{display:grid;grid-template-columns:46px minmax(0,1fr);gap:0 8px}
+.hertz{position:relative;font-size:.78rem;color:var(--muted)}
+.hertz span{position:absolute;right:0;transform:translateY(50%);white-space:nowrap}
+.plot{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:4px 4px 0 0;overflow:hidden}
+#picture{display:block;width:100%;height:270px;cursor:crosshair}
+.cursor{position:absolute;top:0;bottom:0;width:1px;background:var(--ink);pointer-events:none;opacity:.75}
+#track{grid-column:2;display:flex;height:34px;gap:2px;margin-top:2px}
+#track div{min-width:2px;display:flex;align-items:center;padding:0 8px;font-size:.84rem;overflow:hidden;white-space:nowrap;background:var(--c);color:var(--on,#fff);cursor:pointer}
+#track .noise{--on:var(--ink)}#track .transient{--on:#0b0b0b}#track .humpback{--on:#0b0b0b}#track .northern_resident{--on:#0b0b0b}#track .offshore{--on:#0b0b0b}
+#track .unsure{background:repeating-linear-gradient(135deg,var(--unsure) 0 4px,var(--surface) 4px 8px)}
+#track .unsure span{background:var(--surface);color:var(--ink);padding:0 6px;border-radius:3px}
+#ticks{grid-column:2;position:relative;height:24px;font-size:.78rem;color:var(--muted)}
+#ticks span{position:absolute;top:4px;transform:translateX(-50%)}#ticks span:first-child{transform:none}
+audio{width:100%;margin:12px 0 20px}
+.below{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;padding-bottom:30px}
+h2{font-size:1.05rem;margin:0 0 10px}
+table{border-collapse:collapse;width:100%}
+td,th{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line);font-weight:400}
+th{color:var(--muted);font-size:.88rem}
+td.number,th.number{text-align:right;font-variant-numeric:tabular-nums;padding-right:0}
+td button{padding:2px 8px;min-height:30px;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:11px;height:11px;border-radius:2px;background:var(--c);margin-right:8px}
+.bars{display:grid;gap:9px;margin:0}
+.bars div{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:0 10px;font-size:.92rem}
+.bars b{font-weight:400;text-align:right;font-variant-numeric:tabular-nums}
+.bars i{grid-column:1/-1;height:8px;border-radius:0 4px 4px 0;background:var(--c);min-width:2px}
+footer{border-top:1px solid var(--line);padding-block:18px 30px;color:var(--muted);font-size:.9rem}
+footer p{max-width:78ch;margin:0 0 8px}footer a{color:inherit}
+@media(max-width:760px){.below{grid-template-columns:1fr;gap:26px}#picture{height:200px}}
+@media(prefers-reduced-motion:no-preference){.cursor{transition:opacity .15s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>WhaleVoice</h1>
+    <p>Finds humpback and killer whale calls in underwater recordings. For killer whales it also names the group, if the call is clear enough.</p>
+  </header>
+  <main>
+    <div class="source">
+      <label class="file">Open a recording<input id="file" type="file" accept=".wav,.flac,.ogg,.mp3,audio/*"></label>
+      <span>or listen to an example:</span>
+      <div id="examples" style="display:contents"></div>
+    </div>
+    <p id="message" role="status">WAV, FLAC, OGG or MP3, up to ten minutes.</p>
+    <section id="result" hidden>
+      <div class="chart">
+        <div class="hertz" id="hertz" aria-hidden="true"></div>
+        <div class="plot"><canvas id="picture" tabindex="0" role="img" aria-label="Spectrogram. Arrow keys move through the recording."></canvas><div class="cursor" id="cursor"></div></div>
+        <div id="track" aria-hidden="true"></div>
+        <div id="ticks" aria-hidden="true"></div>
+      </div>
+      <audio id="audio" controls preload="auto"></audio>
+      <div class="below">
+        <div><h2>What was heard</h2><table><thead><tr><th>From</th><th>Answer</th><th class="number">Seconds</th><th class="number">Confidence</th></tr></thead><tbody id="segments"></tbody></table></div>
+        <div><h2 id="moment">At 0:00</h2><div class="bars" id="bars"></div></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>The model was tested on hydrophones that it had never heard before. Noise and humpbacks are recognised far more reliably than the killer whale groups; the README gives the numbers for each class.</p>
+    <p>Examples: DCLDE 2027 killer whale data set, CC BY-SA 4.0, <a href="static/samples/SOURCES.md">recordings and authors</a>.</p>
+  </footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const create = (tag, text, className) => Object.assign(document.createElement(tag), {textContent: text ?? "", className: className ?? ""});
+let result = null, names = {}, run = 0, url = null;
+
+function say(text, error = false) { $("message").textContent = text; $("message").className = error ? "error" : ""; }
+
+async function classify(blob, title) {
+  const mine = ++run;
+  say(`Listening to ${title}…`);
+  const form = new FormData();
+  form.append("file", blob, "recording");
+  try {
+    const response = await fetch("api/v1/classify?picture=true", {method: "POST", body: form});
+    const body = await response.json();
+    if (mine !== run) return;
+    if (!response.ok) throw new Error(typeof body.detail === "string" ? body.detail : "the server refused the file");
+    result = body;
+    if (url) URL.revokeObjectURL(url);
+    $("audio").src = url = URL.createObjectURL(blob);
+    $("result").hidden = false;
+    draw();
+    const whales = body.segments.filter(s => s.label !== "noise" && s.label !== "unsure");
+    say(`${title}: ${clock(body.seconds)} of sound, ${whales.length ? `${whales.length} passage${whales.length > 1 ? "s" : ""} with whales` : "no whale recognised"}.`);
+  } catch (error) { if (mine === run) say(`This did not work: ${error.message}.`, true); }
+}
+
+function paint() {
+  const {bands, frames, data} = result.picture, bytes = atob(data), canvas = $("picture");
+  canvas.width = frames; canvas.height = bands;
+  const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+  // One hue from the surface to a strong blue, so that louder always means further from the background.
+  const stops = dark ? [[25,25,25],[23,87,172],[106,171,241],[235,244,255]] : [[255,255,255],[182,213,248],[37,125,224],[10,40,90]];
+  const image = canvas.getContext("2d").createImageData(frames, bands);
+  for (let b = 0; b < bands; b++) for (let f = 0; f < frames; f++) {
+    const v = bytes.charCodeAt(b * frames + f) / 255 * (stops.length - 1), i = Math.min(Math.floor(v), stops.length - 2);
+    const at = ((bands - 1 - b) * frames + f) * 4;
+    for (let k = 0; k < 3; k++) image.data[at + k] = stops[i][k] + (stops[i + 1][k] - stops[i][k]) * (v - i);
+    image.data[at + 3] = 255;
+  }
+  canvas.getContext("2d").putImageData(image, 0, 0);
+}
+
+function draw() {
+  paint();
+  const mel = f => f < 1000 ? 3 * f / 200 : 15 + 27 * Math.log(f / 1000) / Math.log(6.4);
+  const {lowest_hz: low, highest_hz: high} = result.picture;
+  $("hertz").replaceChildren(...[250, 500, 1000, 2000, 4000, 7000].map(f => {
+    const span = create("span", f < 1000 ? `${f} Hz` : `${f / 1000} kHz`);
+    span.style.bottom = `${(mel(f) - mel(low)) / (mel(high) - mel(low)) * 100}%`;
+    return span;
+  }));
+  $("track").replaceChildren(...result.segments.map(s => {
+    const block = create("div", "", s.label);
+    block.style.cssText = `--c:var(--${s.label});flex:${s.end - s.start} 1 0`;
+    block.title = `${s.name}, ${clock(s.start)}–${clock(s.end)}`;
+    block.onclick = () => seek(s.start);
+    if ((s.end - s.start) / result.seconds > .11) block.append(create("span", s.name));
+    return block;
+  }));
+  const step = [1, 2, 5, 10, 30, 60, 120].find(x => result.seconds / x <= 9) ?? 300;
+  $("ticks").replaceChildren(...Array.from({length: Math.floor(result.seconds / step) + 1}, (_, i) => {
+    const span = create("span", clock(i * step));
+    span.style.left = `${i * step / result.seconds * 100}%`;
+    return span;
+  }).filter((_, i) => i * step / result.seconds < .98));
+  $("segments").replaceChildren(...result.segments.map(s => {
+    const row = create("tr"), from = create("td"), jump = create("button", clock(s.start)), answer = create("td"), dot = create("span", "", "dot");
+    jump.setAttribute("aria-label", `Play from ${clock(s.start)}`);
+    jump.onclick = () => { seek(s.start); $("audio").play(); };
+    dot.style.setProperty("--c", `var(--${s.label})`);
+    from.append(jump); answer.append(dot, s.name);
+    row.append(from, answer, create("td", (s.end - s.start).toFixed(0), "number"), create("td", `${Math.round(s.probability * 100)} %`, "number"));
+    return row;
+  }));
+  show(0);
+}
+
+function show(seconds) {
+  if (!result) return;
+  const time = Math.min(Math.max(seconds, 0), result.seconds);
+  $("cursor").style.left = `${time / result.seconds * 100}%`;
+  $("moment").textContent = `At ${clock(time)}`;
+  const cells = result.probabilities, cell = cells[Math.min(Math.floor(time / result.seconds * cells.length), cells.length - 1)];
+  $("bars").replaceChildren(...result.classes.map((c, i) => {
+    const row = create("div"), bar = create("i");
+    bar.style.cssText = `--c:var(--${c});width:${cell[i] * 100}%`;
+    row.append(create("span", names[c] ?? c), create("b", `${Math.round(cell[i] * 100)} %`), bar);
+    return row;
+  }));
+}
+function seek(seconds) { $("audio").currentTime = seconds; show(seconds); }
+
+const at = event => { const box = $("picture").getBoundingClientRect(); return (event.clientX - box.left) / box.width * result.seconds; };
+$("picture").onpointermove = event => show(at(event));
+$("picture").onpointerleave = () => show($("audio").currentTime);
+$("picture").onclick = event => seek(at(event));
+$("picture").onkeydown = event => {
+  const move = {ArrowLeft: -1, ArrowRight: 1}[event.key];
+  if (move) { event.preventDefault(); seek(Math.min(Math.max($("audio").currentTime + move, 0), result.seconds)); }
+};
+(function follow() { if (!$("audio").paused) show($("audio").currentTime); requestAnimationFrame(follow); })();
+matchMedia("(prefers-color-scheme: dark)").onchange = () => result && paint();
+
+function press(button) { for (const b of $("examples").children) b.setAttribute("aria-pressed", b === button); }
+$("file").onchange = () => { const [file] = $("file").files; if (file) { press(null); classify(file, file.name); } $("file").value = ""; };
+addEventListener("dragover", event => { event.preventDefault(); document.body.classList.add("over"); });
+addEventListener("dragleave", event => { if (!event.relatedTarget) document.body.classList.remove("over"); });
+addEventListener("drop", event => {
+  event.preventDefault(); document.body.classList.remove("over");
+  const [file] = event.dataTransfer.files;
+  if (file) { press(null); classify(file, file.name); }
+});
+
+(async () => {
+  try {
+    names = (await (await fetch("api/v1/model")).json()).names;
+    const samples = await (await fetch("static/samples/samples.json")).json();
+    $("examples").replaceChildren(...samples.map(s => {
+      const button = create("button", s.title);
+      button.onclick = async () => { press(button); classify(await (await fetch(`static/samples/${s.file}`)).blob(), s.title); };
+      return button;
+    }));
+    $("examples").firstChild?.click();
+  } catch { say("The service does not answer. Reload the page in a moment.", true); }
+})();
+</script>
+</body>
+</html>
