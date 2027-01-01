@@ -63,7 +63,7 @@ def _picture(scan: Scan, widest: int = 1600) -> Picture:
     group = -(-shown.shape[1] // widest)
     shown = np.pad(shown, ((0, 0), (0, -shown.shape[1] % group)), mode="edge")
     shown = shown.reshape(len(shown), -1, group).max(axis=2)
-    points = (np.clip((shown + 0.2) / 1.7, 0, 1) * 255).astype(np.uint8)
+    points = (np.clip((shown - 0.15) / 1.45, 0, 1) * 255).astype(np.uint8)
     return Picture(
         bands=points.shape[0],
         frames=points.shape[1],
