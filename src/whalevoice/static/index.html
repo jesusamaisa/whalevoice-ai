@@ -159,9 +159,11 @@ function draw() {
     block.style.cssText = `--c:var(--${s.label});flex:${s.end - s.start} 1 0`;
     block.title = `${s.name}, ${clock(s.start)}–${clock(s.end)}`;
     block.onclick = () => seek(s.start);
-    if ((s.end - s.start) / result.seconds > .11) block.append(create("span", s.name));
+    block.append(create("span", s.name));
     return block;
   }));
+  // The table below has every name, so a name that does not fit is better left out than cut off.
+  for (const block of $("track").children) if (block.scrollWidth > block.clientWidth) block.replaceChildren();
   $("marks").hidden = $("expert").hidden = !marks;
   $("marks").replaceChildren(...(marks ?? []).map(([begin, end]) => {
     const mark = create("i");
@@ -169,7 +171,7 @@ function draw() {
     return mark;
   }));
   if (marks && !marks.length) $("marks").textContent = "no whale marked here";
-  const step = [1, 2, 5, 10, 30, 60, 120].find(x => result.seconds / x <= 9) ?? 300;
+  const step = [1, 2, 5, 10, 30, 60, 120].find(x => result.seconds / x <= $("track").clientWidth / 75) ?? 300;
   $("ticks").replaceChildren(...Array.from({length: Math.floor(result.seconds / step) + 1}, (_, i) => {
     const span = create("span", clock(i * step));
     span.style.left = `${i * step / result.seconds * 100}%`;
