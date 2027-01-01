@@ -82,10 +82,11 @@ def examples(seed: int = 3) -> None:
             axis = axes[row, column]
             picture = normalise(data.decibels[i].astype(np.float32))
             axis.imshow(
-                picture, origin="lower", aspect="auto", cmap=BLUES, vmin=-0.2, vmax=1.5,
+                picture, origin="lower", aspect="auto", cmap=BLUES, vmin=0, vmax=1.5,
                 extent=(0, 3, 0, BANDS),
             )  # fmt: skip
             axis.tick_params(length=0, labelsize=8)
+            axis.set_xticks([0, 1, 2])
             _frequency_axis(axis)
         axes[0, column].set_title(SHORT[label])
     axes[1, 0].set_ylabel("kHz")
