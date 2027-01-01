@@ -78,5 +78,13 @@ def export(
     serving_report(sure)
 
 
+@app.command()
+def figures() -> None:
+    """Draw the figures of the README from the reports."""
+    from whalevoice.figures import draw_all
+
+    draw_all()
+
+
 if __name__ == "__main__":
     app()
