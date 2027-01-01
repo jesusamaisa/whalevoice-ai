@@ -29,6 +29,6 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="WHALEVOICE_", env_file=".env", extra="ignore")
 
     model_path: Path = ROOT / "models" / "classifier.onnx"
-    threads: int = 0
+    threads: int = 4
     max_upload_mb: int = 50
     max_seconds: int = 600
