@@ -23,6 +23,31 @@ The project covers the whole way: choosing seven thousand short clips out of 1.5
 models with neural networks, testing on places that were kept apart from the start, and a web service with a demo page
 and monitoring.
 
+## Results
+
+Measured once, at the very end, on 1,918 clips from four places that no model was trained or chosen on.
+
+| | EfficientNet-B0 | 95% interval | Guessing |
+|---|---:|---:|---:|
+| **Six classes, balanced accuracy** | **0.69** | 0.65 to 0.74 | 0.17 |
+| Is there a whale at all? (area under the ROC curve) | 0.95 | 0.93 to 0.96 | 0.50 |
+| No whale, humpback or killer whale | 0.86 | 0.80 to 0.91 | 0.33 |
+| Which group, for killer whale clips | 0.67 | 0.62 to 0.73 | 0.25 |
+
+Averages of three training runs; the first of them, with 0.70, is the model of the service. Balanced accuracy is the mean share of recognised clips per class, so that frequent classes
+do not dominate. The intervals resample the 97 combinations of place and day, because clips of one day are not
+independent.
+
+![All models on the test hydrophones](reports/figures/models.png)
+
+Three things stand out:
+
+1. **Random splits flatter the model.** The same training reaches 0.76 when clips are divided at random and 0.56 when the
+   hydrophones are new, see [the next section](#does-it-work-somewhere-else).
+2. **Taking away the steady hum of each hydrophone helps most.** Without this step, the test score falls from 0.69 to
+   0.54. Leaving out the pretrained weights or the noise mixing costs less.
+3. **Finding whales is much easier than naming their group.** The service therefore may answer "killer whale, group unclear".
+
 ## The recordings
 
 [DCLDE 2027 killer whale data set](https://doi.org/10.1038/s41597-025-05281-5): recordings of nine organisations and projects
