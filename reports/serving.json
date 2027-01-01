@@ -1,0 +1,68 @@
+{
+  "file_mb": 16.049,
+  "largest_difference_to_pytorch": 0.0,
+  "temperature": 1.6984,
+  "sure": 0.7,
+  "development": {
+    "0.5": {
+      "answered": 0.9101,
+      "right_if_answered": 0.7358,
+      "group_named": 0.5274,
+      "right_if_group_named": 0.573,
+      "noise_called_whale": 0.1924,
+      "calls_called_noise": 0.0224
+    },
+    "0.6": {
+      "answered": 0.7804,
+      "right_if_answered": 0.7986,
+      "group_named": 0.3656,
+      "right_if_group_named": 0.6376,
+      "noise_called_whale": 0.1337,
+      "calls_called_noise": 0.0108
+    },
+    "0.7": {
+      "answered": 0.627,
+      "right_if_answered": 0.8521,
+      "group_named": 0.2292,
+      "right_if_group_named": 0.7121,
+      "noise_called_whale": 0.0926,
+      "calls_called_noise": 0.0021
+    },
+    "0.8": {
+      "answered": 0.4798,
+      "right_if_answered": 0.9132,
+      "group_named": 0.0824,
+      "right_if_group_named": 0.7441,
+      "noise_called_whale": 0.0453,
+      "calls_called_noise": 0.0
+    },
+    "0.9": {
+      "answered": 0.2635,
+      "right_if_answered": 0.9664,
+      "group_named": 0.0047,
+      "right_if_group_named": 0.8125,
+      "noise_called_whale": 0.0163,
+      "calls_called_noise": 0.0
+    }
+  },
+  "test": {
+    "answered": 0.6762,
+    "right_if_answered": 0.8944,
+    "group_named": 0.3314,
+    "right_if_group_named": 0.8202,
+    "noise_called_whale": 0.1021,
+    "calls_called_noise": 0.0038
+  },
+  "test_scores": {
+    "balanced_accuracy": 0.7017,
+    "whale_auc": 0.9452,
+    "species": 0.8476,
+    "ecotype": 0.6714
+  },
+  "cpu_seconds_per_minute_of_sound": {
+    "1": 0.4887,
+    "2": 0.4627,
+    "4": 0.3084,
+    "8": 0.2848
+  }
+}
