@@ -45,6 +45,14 @@ def download(
 
 
 @app.command()
+def samples() -> None:
+    """Cut the examples of the demo page out of the test recordings."""
+    from whalevoice.samples import make_samples
+
+    make_samples()
+
+
+@app.command()
 def validate() -> None:
     """Compare all models and splits on the development hydrophones."""
     from whalevoice.experiments import validation_report
@@ -58,6 +66,16 @@ def test() -> None:
     from whalevoice.experiments import test_report
 
     test_report()
+
+
+@app.command()
+def export(
+    sure: Annotated[float, typer.Option(help="Least probability for a definite answer.")] = 0.7,
+) -> None:
+    """Train, calibrate and export the model of the service, then check the file."""
+    from whalevoice.serving import serving_report
+
+    serving_report(sure)
 
 
 if __name__ == "__main__":
