@@ -53,6 +53,14 @@ def samples() -> None:
 
 
 @app.command()
+def marks() -> None:
+    """Check whether the published marks lie on the sounds."""
+    from whalevoice.experiments import alignment_report
+
+    alignment_report()
+
+
+@app.command()
 def validate() -> None:
     """Compare all models and splits on the development hydrophones."""
     from whalevoice.experiments import validation_report
