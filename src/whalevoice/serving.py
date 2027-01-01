@@ -1,6 +1,7 @@
 """Turn the chosen recipe into the model of the service and check that very file."""
 
 import time
+from pathlib import Path
 
 import numpy as np
 from scipy.optimize import minimize_scalar
@@ -10,10 +11,11 @@ from whalevoice.classifier import KILLER, UNSURE, Classifier, decide
 from whalevoice.dataset import load_dataset, split_test
 from whalevoice.evaluate import scores
 from whalevoice.experiments import SERVED, cross_validate, network_predictor, save, softmax
-from whalevoice.features import CLIP_SAMPLES, SAMPLE_RATE, normalise
+from whalevoice.features import SAMPLE_RATE, normalise
 
 GROUPS = [name for name in config.CLASSES if name not in ("noise", "humpback")]
 THRESHOLDS = (0.5, 0.6, 0.7, 0.8, 0.9)
+THREADS = (1, 2, 4, 8)
 
 
 def sharpen(probabilities: np.ndarray, temperature: float) -> np.ndarray:
@@ -53,6 +55,18 @@ def judge(probabilities: np.ndarray, truth: np.ndarray, sure: float) -> dict:
     }
 
 
+def speed(model: Path, threads: int, repeats: int = 9) -> float:
+    """Median seconds for one minute of sound, from the samples to the answers."""
+    classifier = Classifier(model, threads)
+    minute = np.random.default_rng(0).normal(0, 0.1, 60 * SAMPLE_RATE).astype(np.float32)
+    times = []
+    for _ in range(repeats + 2):  # the first two are slower
+        start = time.perf_counter()
+        classifier(minute)
+        times.append(time.perf_counter() - start)
+    return float(np.median(times[2:]))
+
+
 def serving_report(sure: float) -> None:
     """Calibrate on the development hydrophones, export, and score the file on the test clips."""
     from whalevoice import network
@@ -75,12 +89,6 @@ def serving_report(sure: float) -> None:
     probabilities = classifier.predict(
         normalise(test.decibels.astype(np.float32), SERVED.remove_background)
     )
-    minute = np.random.default_rng(0).normal(0, 0.1, 20 * CLIP_SAMPLES).astype(np.float32)
-    times = []
-    for _ in range(12):
-        start = time.perf_counter()
-        classifier(minute)
-        times.append(time.perf_counter() - start)
     save(
         "serving",
         {
@@ -91,8 +99,6 @@ def serving_report(sure: float) -> None:
             "development": {str(t): judge(calibrated, development.labels, t) for t in THRESHOLDS},
             "test": judge(probabilities, test.labels, sure),
             "test_scores": scores(test.labels, probabilities),
-            "cpu_seconds_per_minute_of_sound": float(np.median(times[2:]))
-            * 60
-            / (len(minute) / SAMPLE_RATE),
+            "cpu_seconds_per_minute_of_sound": {n: speed(target, n) for n in THREADS},
         },
     )
