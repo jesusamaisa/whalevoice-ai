@@ -477,6 +477,18 @@
       ]
     }
   },
+  "without_clips_that_miss_their_call": {
+    "left_out": 72,
+    "balanced_accuracy": 0.7085,
+    "whale_auc": 0.9516,
+    "species": 0.8646,
+    "ecotype": 0.686,
+    "runs": [
+      0.7174,
+      0.7029,
+      0.7053
+    ]
+  },
   "noise_called_whale": {
     "marked_as_other_sound": 0.1207,
     "nothing_marked": 0.2346
