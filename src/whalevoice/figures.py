@@ -13,7 +13,7 @@ from matplotlib.colors import LinearSegmentedColormap
 from whalevoice import config
 from whalevoice.catalogue import TEST_SITES, read_clips
 from whalevoice.dataset import load_dataset
-from whalevoice.features import HIGHEST, LOWEST, normalise
+from whalevoice.features import BANDS, HIGHEST, LOWEST, hz_to_mel, normalise
 
 FIGURES = config.REPORTS / "figures"
 INK, MUTED, BLUE, ORANGE = "#191919", "#666666", "#257de0", "#f47230"
@@ -65,13 +65,9 @@ def _save(figure, name: str) -> None:
 
 
 def _frequency_axis(axis) -> None:
-    def band(hertz: float) -> float:
-        def mel(f: float) -> float:
-            return 3 * f / 200 if f < 1000 else 15 + 27 * np.log(f / 1000) / np.log(6.4)
-
-        return 95 * (mel(hertz) - mel(LOWEST)) / (mel(HIGHEST) - mel(LOWEST))
-
-    axis.set_yticks([band(f) for f in (500, 1000, 2000, 4000)], ["0.5", "1", "2", "4"])
+    low, high = hz_to_mel(LOWEST), hz_to_mel(HIGHEST)
+    ticks = np.array([500, 1000, 2000, 4000])
+    axis.set_yticks((hz_to_mel(ticks) - low) / (high - low) * BANDS, ["0.5", "1", "2", "4"])
 
 
 def examples(seed: int = 3) -> None:
@@ -87,7 +83,7 @@ def examples(seed: int = 3) -> None:
             picture = normalise(data.decibels[i].astype(np.float32))
             axis.imshow(
                 picture, origin="lower", aspect="auto", cmap=BLUES, vmin=-0.2, vmax=1.5,
-                extent=(0, 3, 0, 95),
+                extent=(0, 3, 0, BANDS),
             )  # fmt: skip
             axis.tick_params(length=0, labelsize=8)
             _frequency_axis(axis)
