@@ -42,4 +42,8 @@ def decode(data: bytes, longest_seconds: float) -> np.ndarray:
         raise UnreadableSound("the file is not a readable WAV, FLAC, OGG or MP3 file") from error
     if not np.isfinite(samples).all():
         raise UnreadableSound("the recording contains invalid samples")
-    return to_mono_16k(samples, rate)
+    sound = to_mono_16k(samples, rate)
+    peak = np.abs(sound).max()
+    if peak < 1e-7:
+        raise UnreadableSound("the recording is silent")
+    return 0.9 * sound / peak  # the clips of the training have the same peak
