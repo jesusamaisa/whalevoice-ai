@@ -44,6 +44,9 @@ body.over .wrap{outline:2px dashed var(--accent);outline-offset:-8px}
 #track .noise{--on:var(--ink)}#track .transient{--on:#0b0b0b}#track .humpback{--on:#0b0b0b}#track .northern_resident{--on:#0b0b0b}#track .offshore{--on:#0b0b0b}
 #track .unsure{background:repeating-linear-gradient(135deg,var(--unsure) 0 4px,var(--surface) 4px 8px)}
 #track .unsure span{background:var(--surface);color:var(--ink);padding:0 6px;border-radius:3px}
+#marks{grid-column:2;position:relative;height:22px;font-size:.78rem;color:var(--muted)}#marks[hidden]{display:none}
+#marks i{position:absolute;top:5px;height:5px;background:var(--ink);border-radius:2px;min-width:2px}
+.side{grid-column:1;font-size:.78rem;color:var(--muted);text-align:right;align-self:center}
 #ticks{grid-column:2;position:relative;height:24px;font-size:.78rem;color:var(--muted)}
 #ticks span{position:absolute;top:4px;transform:translateX(-50%)}#ticks span:first-child{transform:none}
 audio{width:100%;margin:12px 0 20px}
@@ -82,7 +85,8 @@ footer p{max-width:78ch;margin:0 0 8px}footer a{color:inherit}
       <div class="chart">
         <div class="hertz" id="hertz" aria-hidden="true"></div>
         <div class="plot"><canvas id="picture" tabindex="0" role="img" aria-label="Spectrogram. Arrow keys move through the recording."></canvas><div class="cursor" id="cursor"></div></div>
-        <div id="track" aria-hidden="true"></div>
+        <span class="side">Model</span><div id="track" aria-hidden="true"></div>
+        <span class="side" id="expert">Experts</span><div id="marks" title="Calls marked by the experts who published the recording"></div>
         <div id="ticks" aria-hidden="true"></div>
       </div>
       <audio id="audio" controls preload="auto"></audio>
@@ -101,11 +105,11 @@ footer p{max-width:78ch;margin:0 0 8px}footer a{color:inherit}
 const $ = id => document.getElementById(id);
 const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const create = (tag, text, className) => Object.assign(document.createElement(tag), {textContent: text ?? "", className: className ?? ""});
-let result = null, names = {}, run = 0, url = null;
+let result = null, marks = null, names = {}, run = 0, url = null;
 
 function say(text, error = false) { $("message").textContent = text; $("message").className = error ? "error" : ""; }
 
-async function classify(blob, title) {
+async function classify(blob, title, annotations = null) {
   const mine = ++run;
   say(`Listening to ${title}…`);
   const form = new FormData();
@@ -115,7 +119,7 @@ async function classify(blob, title) {
     const body = await response.json();
     if (mine !== run) return;
     if (!response.ok) throw new Error(typeof body.detail === "string" ? body.detail : "the server refused the file");
-    result = body;
+    result = body; marks = annotations;
     if (url) URL.revokeObjectURL(url);
     $("audio").src = url = URL.createObjectURL(blob);
     $("result").hidden = false;
@@ -158,6 +162,13 @@ function draw() {
     if ((s.end - s.start) / result.seconds > .11) block.append(create("span", s.name));
     return block;
   }));
+  $("marks").hidden = $("expert").hidden = !marks;
+  $("marks").replaceChildren(...(marks ?? []).map(([begin, end]) => {
+    const mark = create("i");
+    mark.style.cssText = `left:${begin / result.seconds * 100}%;width:${(end - begin) / result.seconds * 100}%`;
+    return mark;
+  }));
+  if (marks && !marks.length) $("marks").textContent = "no whale marked here";
   const step = [1, 2, 5, 10, 30, 60, 120].find(x => result.seconds / x <= 9) ?? 300;
   $("ticks").replaceChildren(...Array.from({length: Math.floor(result.seconds / step) + 1}, (_, i) => {
     const span = create("span", clock(i * step));
@@ -218,7 +229,7 @@ addEventListener("drop", event => {
     const samples = await (await fetch("static/samples/samples.json")).json();
     $("examples").replaceChildren(...samples.map(s => {
       const button = create("button", s.title);
-      button.onclick = async () => { press(button); classify(await (await fetch(`static/samples/${s.file}`)).blob(), s.title); };
+      button.onclick = async () => { press(button); classify(await (await fetch(`static/samples/${s.file}`)).blob(), s.title, s.annotations); };
       return button;
     }));
     $("examples").firstChild?.click();
