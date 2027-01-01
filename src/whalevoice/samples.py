@@ -24,7 +24,7 @@ WANTED = {
     "southern_resident": ("Southern residents", "HaroStraitNorth"),
     "northern_resident": ("Northern residents", "CarmanahPt"),
     "transient": ("Transients", "KB_67424266"),
-    "offshore": ("Offshores", "HE_67391498"),
+    "offshore": ("Offshores", "MS_6897"),
     "noise": ("No whale", "LimeKiln"),
 }
 TARGET = Path(__file__).parent / "static" / "samples"
