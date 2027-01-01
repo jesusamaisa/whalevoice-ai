@@ -62,12 +62,9 @@ class Classifier:
         The group of a killer whale is only named if it is clear; otherwise the answer is just
         "killer whale". If not even the species is clear, the answer is "unsure".
         """
-        species = {name: probabilities[self.classes.index(name)] for name in ("noise", "humpback")}
-        groups = {
-            name: p
-            for name, p in zip(self.classes, probabilities, strict=True)
-            if name not in species
-        }
+        by_class = dict(zip(self.classes, probabilities, strict=True))
+        species = {name: by_class.pop(name) for name in ("noise", "humpback")}
+        groups = by_class  # what is left are the killer whales
         species[KILLER] = sum(groups.values())
         best = max(species, key=species.get)
         if species[best] < self.about["sure"]:
