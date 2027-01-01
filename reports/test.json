@@ -1,0 +1,534 @@
+{
+  "clips": 1918,
+  "encounters": 97,
+  "recipe": {
+    "backbone": "efficientnet_b0",
+    "pretrained": true,
+    "remove_background": true,
+    "mix_noise": true,
+    "epochs": 15,
+    "batch": 64,
+    "learning_rate": 0.001,
+    "seed": 0
+  },
+  "models": {
+    "logistic": {
+      "balanced_accuracy": 0.4235,
+      "whale_auc": 0.7629,
+      "species": 0.5626,
+      "ecotype": 0.4321,
+      "runs": [
+        0.4235
+      ],
+      "interval": {
+        "balanced_accuracy": [
+          0.358,
+          0.4887
+        ],
+        "whale_auc": [
+          0.7215,
+          0.8036
+        ],
+        "species": [
+          0.4779,
+          0.7015
+        ],
+        "ecotype": [
+          0.3415,
+          0.4932
+        ]
+      },
+      "minus_baseline": [
+        -0.3234,
+        -0.2109
+      ]
+    },
+    "logistic_background_kept": {
+      "balanced_accuracy": 0.3244,
+      "whale_auc": 0.7105,
+      "species": 0.5581,
+      "ecotype": 0.3092,
+      "runs": [
+        0.3244
+      ],
+      "interval": {
+        "balanced_accuracy": [
+          0.266,
+          0.4038
+        ],
+        "whale_auc": [
+          0.6682,
+          0.7648
+        ],
+        "species": [
+          0.4842,
+          0.608
+        ],
+        "ecotype": [
+          0.2638,
+          0.4124
+        ]
+      },
+      "minus_baseline": [
+        -0.4262,
+        -0.2948
+      ]
+    },
+    "svm": {
+      "balanced_accuracy": 0.4168,
+      "whale_auc": 0.7972,
+      "species": 0.6062,
+      "ecotype": 0.392,
+      "runs": [
+        0.4168
+      ],
+      "interval": {
+        "balanced_accuracy": [
+          0.3612,
+          0.4794
+        ],
+        "whale_auc": [
+          0.7582,
+          0.8325
+        ],
+        "species": [
+          0.5233,
+          0.735
+        ],
+        "ecotype": [
+          0.317,
+          0.4657
+        ]
+      },
+      "minus_baseline": [
+        -0.3207,
+        -0.2218
+      ]
+    },
+    "svm_background_kept": {
+      "balanced_accuracy": 0.2501,
+      "whale_auc": 0.695,
+      "species": 0.4716,
+      "ecotype": 0.3106,
+      "runs": [
+        0.2501
+      ],
+      "interval": {
+        "balanced_accuracy": [
+          0.2103,
+          0.3405
+        ],
+        "whale_auc": [
+          0.6474,
+          0.7515
+        ],
+        "species": [
+          0.3864,
+          0.64
+        ],
+        "ecotype": [
+          0.2582,
+          0.4229
+        ]
+      },
+      "minus_baseline": [
+        -0.4708,
+        -0.3488
+      ]
+    },
+    "forest": {
+      "balanced_accuracy": 0.4523,
+      "whale_auc": 0.8216,
+      "species": 0.5664,
+      "ecotype": 0.4201,
+      "runs": [
+        0.4523
+      ],
+      "interval": {
+        "balanced_accuracy": [
+          0.3682,
+          0.538
+        ],
+        "whale_auc": [
+          0.7824,
+          0.8537
+        ],
+        "species": [
+          0.4214,
+          0.7139
+        ],
+        "ecotype": [
+          0.3263,
+          0.5155
+        ]
+      },
+      "minus_baseline": [
+        -0.2973,
+        -0.1805
+      ]
+    },
+    "forest_background_kept": {
+      "balanced_accuracy": 0.3294,
+      "whale_auc": 0.7641,
+      "species": 0.5049,
+      "ecotype": 0.3147,
+      "runs": [
+        0.3294
+      ],
+      "interval": {
+        "balanced_accuracy": [
+          0.2762,
+          0.424
+        ],
+        "whale_auc": [
+          0.719,
+          0.8037
+        ],
+        "species": [
+          0.3757,
+          0.6953
+        ],
+        "ecotype": [
+          0.2598,
+          0.4407
+        ]
+      },
+      "minus_baseline": [
+        -0.4045,
+        -0.2799
+      ]
+    },
+    "audioset_transformer": {
+      "balanced_accuracy": 0.4913,
+      "whale_auc": 0.9179,
+      "species": 0.7012,
+      "ecotype": 0.4999,
+      "runs": [
+        0.4913
+      ],
+      "interval": {
+        "balanced_accuracy": [
+          0.4355,
+          0.5524
+        ],
+        "whale_auc": [
+          0.8989,
+          0.9375
+        ],
+        "species": [
+          0.64,
+          0.7423
+        ],
+        "ecotype": [
+          0.421,
+          0.5971
+        ]
+      },
+      "minus_baseline": [
+        -0.2532,
+        -0.1379
+      ]
+    },
+    "cnn_small": {
+      "balanced_accuracy": 0.5459,
+      "whale_auc": 0.9097,
+      "species": 0.7846,
+      "ecotype": 0.482,
+      "runs": [
+        0.5435,
+        0.5441,
+        0.5502
+      ],
+      "interval": {
+        "balanced_accuracy": [
+          0.4641,
+          0.619
+        ],
+        "whale_auc": [
+          0.8818,
+          0.9306
+        ],
+        "species": [
+          0.6874,
+          0.8514
+        ],
+        "ecotype": [
+          0.3878,
+          0.5583
+        ]
+      },
+      "minus_baseline": [
+        -0.2096,
+        -0.0943
+      ]
+    },
+    "efficientnet": {
+      "balanced_accuracy": 0.693,
+      "whale_auc": 0.9454,
+      "species": 0.8589,
+      "ecotype": 0.6717,
+      "runs": [
+        0.7017,
+        0.687,
+        0.6902
+      ],
+      "interval": {
+        "balanced_accuracy": [
+          0.6481,
+          0.7384
+        ],
+        "whale_auc": [
+          0.9274,
+          0.9608
+        ],
+        "species": [
+          0.798,
+          0.9062
+        ],
+        "ecotype": [
+          0.6178,
+          0.7284
+        ]
+      },
+      "minus_baseline": [
+        0.0,
+        0.0
+      ]
+    },
+    "efficientnet_no_pretraining": {
+      "balanced_accuracy": 0.6299,
+      "whale_auc": 0.9239,
+      "species": 0.8184,
+      "ecotype": 0.5931,
+      "runs": [
+        0.6335,
+        0.6404,
+        0.6159
+      ],
+      "interval": {
+        "balanced_accuracy": [
+          0.5828,
+          0.697
+        ],
+        "whale_auc": [
+          0.9062,
+          0.9397
+        ],
+        "species": [
+          0.751,
+          0.8731
+        ],
+        "ecotype": [
+          0.5377,
+          0.6792
+        ]
+      },
+      "minus_baseline": [
+        -0.0797,
+        -0.0231
+      ]
+    },
+    "efficientnet_background_kept": {
+      "balanced_accuracy": 0.5396,
+      "whale_auc": 0.9356,
+      "species": 0.7634,
+      "ecotype": 0.5099,
+      "runs": [
+        0.5227,
+        0.537,
+        0.5592
+      ],
+      "interval": {
+        "balanced_accuracy": [
+          0.4924,
+          0.6472
+        ],
+        "whale_auc": [
+          0.9165,
+          0.9528
+        ],
+        "species": [
+          0.7278,
+          0.8843
+        ],
+        "ecotype": [
+          0.4509,
+          0.6422
+        ]
+      },
+      "minus_baseline": [
+        -0.1968,
+        -0.0382
+      ]
+    },
+    "efficientnet_no_mixing": {
+      "balanced_accuracy": 0.6677,
+      "whale_auc": 0.9363,
+      "species": 0.8417,
+      "ecotype": 0.6419,
+      "runs": [
+        0.6663,
+        0.666,
+        0.6707
+      ],
+      "interval": {
+        "balanced_accuracy": [
+          0.6299,
+          0.7113
+        ],
+        "whale_auc": [
+          0.916,
+          0.9532
+        ],
+        "species": [
+          0.7956,
+          0.8794
+        ],
+        "ecotype": [
+          0.5901,
+          0.6961
+        ]
+      },
+      "minus_baseline": [
+        -0.0398,
+        0.0
+      ]
+    }
+  },
+  "sites": {
+    "alaska": {
+      "clips": {
+        "noise": 56,
+        "humpback": 0,
+        "southern_resident": 0,
+        "northern_resident": 0,
+        "transient": 220,
+        "offshore": 144
+      },
+      "encounters": 42,
+      "balanced_accuracy": 0.6554,
+      "whale_auc": 0.968,
+      "species": 0.8862,
+      "ecotype": 0.61,
+      "runs": [
+        0.6465,
+        0.6496,
+        0.67
+      ]
+    },
+    "carmanah_point": {
+      "clips": {
+        "noise": 268,
+        "humpback": 73,
+        "southern_resident": 219,
+        "northern_resident": 171,
+        "transient": 82,
+        "offshore": 0
+      },
+      "encounters": 10,
+      "balanced_accuracy": 0.7691,
+      "whale_auc": 0.9213,
+      "species": 0.8704,
+      "ecotype": 0.7688,
+      "runs": [
+        0.7782,
+        0.7689,
+        0.7602
+      ]
+    },
+    "haro_strait": {
+      "clips": {
+        "noise": 196,
+        "humpback": 0,
+        "southern_resident": 220,
+        "northern_resident": 0,
+        "transient": 5,
+        "offshore": 0
+      },
+      "encounters": 35,
+      "balanced_accuracy": 0.5833,
+      "whale_auc": 0.9612,
+      "species": 0.8923,
+      "ecotype": 0.5038,
+      "runs": [
+        0.5772,
+        0.5939,
+        0.5789
+      ]
+    },
+    "lime_kiln": {
+      "clips": {
+        "noise": 87,
+        "humpback": 40,
+        "southern_resident": 137,
+        "northern_resident": 0,
+        "transient": 0,
+        "offshore": 0
+      },
+      "encounters": 10,
+      "balanced_accuracy": 0.8024,
+      "whale_auc": 0.9637,
+      "species": 0.831,
+      "ecotype": 0.8443,
+      "runs": [
+        0.8321,
+        0.7964,
+        0.7786
+      ]
+    }
+  },
+  "noise_called_whale": {
+    "marked_as_other_sound": 0.1207,
+    "nothing_marked": 0.2346
+  },
+  "confusion": [
+    [
+      1509,
+      78,
+      125,
+      36,
+      32,
+      41
+    ],
+    [
+      25,
+      293,
+      18,
+      0,
+      2,
+      1
+    ],
+    [
+      90,
+      64,
+      1105,
+      228,
+      158,
+      83
+    ],
+    [
+      43,
+      11,
+      58,
+      351,
+      8,
+      42
+    ],
+    [
+      106,
+      52,
+      31,
+      176,
+      533,
+      23
+    ],
+    [
+      11,
+      18,
+      77,
+      38,
+      45,
+      243
+    ]
+  ]
+}
