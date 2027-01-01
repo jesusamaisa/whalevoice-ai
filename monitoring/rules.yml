@@ -1,0 +1,18 @@
+groups:
+  - name: input
+    rules:
+      # A hydrophone that the model does not understand gives unclear answers most of the time.
+      - alert: MostlyUnsure
+        expr: >-
+          sum(rate(whalevoice_answer_seconds_total{label="unsure"}[30m]))
+          / sum(rate(whalevoice_answer_seconds_total[30m])) > 0.5
+        for: 10m
+        annotations:
+          summary: The model is unsure about more than half of the sound.
+  - name: service
+    rules:
+      - alert: ServiceDown
+        expr: up{job="whalevoice"} == 0
+        for: 1m
+        annotations:
+          summary: Prometheus cannot reach the API.
