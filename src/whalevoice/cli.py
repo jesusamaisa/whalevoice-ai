@@ -44,5 +44,21 @@ def download(
     typer.echo(f"{len(clips) - len(problems)} of {len(clips)} clips are here")
 
 
+@app.command()
+def validate() -> None:
+    """Compare all models and splits on the development hydrophones."""
+    from whalevoice.experiments import validation_report
+
+    validation_report()
+
+
+@app.command()
+def test() -> None:
+    """Final numbers on the hydrophones that no model was trained or chosen on."""
+    from whalevoice.experiments import test_report
+
+    test_report()
+
+
 if __name__ == "__main__":
     app()
